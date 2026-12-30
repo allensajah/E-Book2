@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="biasa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HATCH! — Playbook Interaktif Bisnis Penetasan Telur Bebek (Edisi 2026)</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f3828'/%3E%3Cpath d='M16 5C11.5 5 7 12 7 18a9 9 0 0 0 18 0c0-6-4.5-13-9-13Z' fill='%23c8f169'/%3E%3C/svg%3E">
+<meta name="description" content="Playbook digital interaktif bisnis penetasan telur bebek (DOD) skala rumahan hingga menengah untuk generasi baru entrepreneur agribisnis. Dilengkapi simulator candling, kalkulator bisnis, diagnosa troubleshooting, kalender batch, dan checklist operator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="read-progress" id="readProgress"></div>
+<div class="backdrop" id="backdrop"></div>
+
+<div class="shell">
+  <!-- ===== SIDEBAR NAV ===== -->
+  <aside class="sidebar" id="sidebar" aria-label="Navigasi E-book">
+    <div class="sidebar-head">
+      <a href="#awal" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3C8.5 3 5 8.5 5 13.5a7 7 0 0 0 14 0C19 8.5 15.5 3 12 3Z"/><path d="m7.5 13 2.5 2 2-2.5 2.5 2 2-1.5"/></svg>
+        </span>
+        <span class="brand-text"><strong>HATCH!</strong><small>Learn • Hatch • Grow</small></span>
+      </a>
+      <button class="sidebar-close" id="sidebarClose" aria-label="Tutup menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="sidebar-scroll">
+      <div class="nav-group">Pengantar</div>
+      <a class="nav-link active" href="#awal"><span class="nav-num">00</span>Cover & Intro</a>
+      <a class="nav-link" href="#peta"><span class="nav-num">✦</span>Peta Belajar</a>
+
+      <div class="nav-group">Fondasi & Persiapan</div>
+      <a class="nav-link" href="#pasar"><span class="nav-num">01</span>Pasar & Model Telur</a>
+      <a class="nav-link" href="#ruang"><span class="nav-num">02</span>Markas & Kalibrasi</a>
+
+      <div class="nav-group">Teknis Hari 1–28</div>
+      <a class="nav-link" href="#telur"><span class="nav-num">03</span>Seleksi Telur</a>
+      <a class="nav-link" href="#setting"><span class="nav-num">04</span>Setting & Kurva 28 Hari</a>
+      <a class="nav-link" href="#candling"><span class="nav-num">05</span>Simulator Candling</a>
+      <a class="nav-link" href="#dod"><span class="nav-num">06</span>Grading & Vent Sexing</a>
+      <a class="nav-link" href="#trouble"><span class="nav-num">07</span>Diagnosa Masalah</a>
+
+      <div class="nav-group">Bisnis & Go-To-Market</div>
+      <a class="nav-link" href="#modal"><span class="nav-num">08</span>Modal & Biaya Skala</a>
+      <a class="nav-link" href="#simulasi"><span class="nav-num">09</span>Kalkulator Bisnis Pro</a>
+      <a class="nav-link" href="#marketing"><span class="nav-num">10</span>Marketing Gen Z & Skrip</a>
+
+      <div class="nav-group">Tools Praktik</div>
+      <a class="nav-link" href="#kalender"><span class="nav-num">K</span>Kalender Batch Otomatis</a>
+      <a class="nav-link" href="#checklist"><span class="nav-num">✓</span>Checklist 22 Tugas</a>
+      <a class="nav-link" href="#quiz"><span class="nav-num">?</span>Quiz Studi Kasus (8 Soal)</a>
+      <a class="nav-link" href="#catatan"><span class="nav-num">i</span>Penutup & Sumber</a>
+    </div>
+
+    <div class="sidebar-foot">
+      <div class="sidebar-progress-row">
+        <span>Progres Checklist</span>
+        <span class="mono" id="sideProgPct">0%</span>
+      </div>
+      <div class="sidebar-mini-bar"><span id="sideProgBar"></span></div>
+    </div>
+  </aside>
+
+  <!-- ===== MAIN ===== -->
+  <main>
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-btn" id="menuBtn" aria-label="Buka navigasi">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="topbar-crumb">HATCH! Playbook 2026 · <strong id="activeSectionLabel">Cover & Intro</strong></div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="lang-switch" role="group" aria-label="Bahasa / Language / 语言">
+          <button type="button" data-lang="id" lang="id" title="Bahasa Indonesia">ID</button>
+          <button type="button" data-lang="en" lang="en" title="English">EN</button>
+          <button type="button" data-lang="zh" lang="zh-CN" title="中文">中</button>
+        </div>
+        <div class="theme-switch" role="group" aria-label="Pilih mode tampilan">
+          <button class="theme-btn" data-set-theme="cerah" title="Mode Cerah (Siang)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <span>Cerah</span>
+          </button>
+          <button class="theme-btn active" data-set-theme="biasa" title="Mode Biasa (Signature Agritech)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+            <span>Biasa</span>
+          </button>
+          <button class="theme-btn" data-set-theme="gelap" title="Mode Gelap (Malam / Candling)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <span>Gelap</span>
+          </button>
+        </div>
+
+        <button class="btn btn-ghost btn-print no-print" onclick="window.print()" title="Cetak atau Simpan PDF">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>PDF</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- ===== HERO ===== -->
+      <section id="awal" style="margin-top:0; padding-top:0;">
+        <div class="hero">
+          <div class="hero-inner">
+            <div class="hero-meta">Playbook Digital Interaktif · Edisi 2026</div>
+            <h1>HATCH<span class="bang">!</span><br>Bisnis Penetasan<br>Telur Bebek</h1>
+            <p class="hero-lead">Panduan lapangan dari nol sampai panen DOD Grade A—lengkap dengan simulator candling, kurva suhu 28 hari, diagnosa masalah, kalkulator bisnis real-time, dan skrip pre-order siap pakai.</p>
+            <div class="hero-actions no-print">
+              <a href="#pasar" class="btn btn-accent">Mulai Baca Bab 01</a>
+              <a href="#simulasi" class="btn hero-btn-outline">Buka Kalkulator Pro</a>
+              <a href="#candling" class="btn hero-btn-outline">Coba Simulator Candling</a>
+            </div>
+            <div class="hero-byline">
+              <div class="hero-avatar">AH</div>
+              <div>
+                <strong>Berdasarkan Blueprint Agung Hanjaya, S.Pt</strong>
+                <span>Edisi interaktif untuk entrepreneur agribisnis generasi baru</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-strip">
+          <div class="stat-card"><strong>500–2.000</strong><span>Kapasitas target skala rumahan menuju menengah</span></div>
+          <div class="stat-card"><strong>28 Hari</strong><span>Siklus pengeraman hingga panen DOD</span></div>
+          <div class="stat-card"><strong>7 Tool</strong><span>Simulator, kalkulator, diagnosa & kalender aktif</span></div>
+          <div class="stat-card"><strong>3 Mode</strong><span>Cerah, Biasa & Gelap (nyaman saat candling)</span></div>
+        </div>
+      </section>
+
+      <!-- ===== PETA BELAJAR ===== -->
+      <section id="peta">
+        <div class="section-head">
+          <div class="eyebrow">Mulai di Sini</div>
+          <h2>Ini bukan sekadar menetaskan telur.</h2>
+          <p class="section-lead">Mesin boleh otomatis, tapi margin keuntungan, kepercayaan buyer, dan konsistensi kualitas tetap ditentukan keputusanmu sebagai operator. Playbook ini menggabungkan dua sisi yang harus berjalan bareng.</p>
+        </div>
+
+        <div class="grid2">
+          <div class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <h3>Skill Teknis (Operator)</h3>
+            <p>Seleksi telur tetas, kalibrasi termometer presisi, kendali suhu–RH di iklim tropis, <em>candling</em> hari 7/14/24, <em>grading</em> Grade A, dan <em>vent sexing</em>.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon warn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            </div>
+            <h3>Skill Bisnis (Founder)</h3>
+            <p>Memilih segmen pasar, menyeleksi pemasok, menghitung HPP riil & BEP, mengunci <em>pre-order</em> dengan DP sebelum menetas, dan membangun repeat order.</p>
+          </div>
+        </div>
+
+        <div class="tldr">
+          <span class="tldr-badge">INTINYA</span>
+          <div>Jangan cuma mengejar angka daya tetas tinggi di atas kertas. Target utamamu adalah <strong>DOD yang sehat (Grade A), buyer yang sudah siap bayar sebelum hari ke-28, dan pencatatan data tiap batch yang rapi.</strong></div>
+        </div>
+
+        <!-- Alur Ekosistem Visual -->
+        <div class="flow-wrap" aria-label="Diagram alur bisnis penetasan telur bebek">
+          <svg class="flow-svg" viewBox="0 0 820 118" fill="none">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0 0L10 5L0 10z" fill="var(--muted)"/>
+              </marker>
+            </defs>
+            <g font-family="var(--font-body)" text-anchor="middle">
+              <rect x="6" y="18" width="112" height="78" rx="14" fill="var(--surface-2)" stroke="var(--line-strong)"/>
+              <text x="62" y="42" font-size="11" font-family="var(--font-mono)" font-weight="700" fill="var(--warn)">H-5 s.d H-0</text>
+              <text x="62" y="62" font-size="13" font-weight="700" fill="var(--ink)">Seleksi Telur</text>
+              <text x="62" y="80" font-size="11" fill="var(--muted)">60–75 g · &lt;7 hr</text>
+
+              <line x1="118" y1="57" x2="142" y2="57" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#arr)"/>
+
+              <rect x="145" y="18" width="112" height="78" rx="14" fill="var(--surface-2)" stroke="var(--line-strong)"/>
+              <text x="201" y="42" font-size="11" font-family="var(--font-mono)" font-weight="700" fill="var(--ok)">H-1 s.d H-24</text>
+              <text x="201" y="62" font-size="13" font-weight="700" fill="var(--ink)">Fase Setter</text>
+              <text x="201" y="80" font-size="11" fill="var(--muted)">37,5–37,8°C</text>
+
+              <line x1="257" y1="57" x2="281" y2="57" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#arr)"/>
+
+              <rect x="284" y="18" width="112" height="78" rx="14" fill="var(--accent-soft)" stroke="var(--ok)"/>
+              <text x="340" y="42" font-size="11" font-family="var(--font-mono)" font-weight="700" fill="var(--ok)">H-7 / 14 / 24</text>
+              <text x="340" y="62" font-size="13" font-weight="700" fill="var(--ink)">Candling</text>
+              <text x="340" y="80" font-size="11" fill="var(--muted)">Cek &amp; Pre-order</text>
+
+              <line x1="396" y1="57" x2="420" y2="57" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#arr)"/>
+
+              <rect x="423" y="18" width="112" height="78" rx="14" fill="var(--surface-2)" stroke="var(--line-strong)"/>
+              <text x="479" y="42" font-size="11" font-family="var(--font-mono)" font-weight="700" fill="var(--info)">H-25 s.d H-28</text>
+              <text x="479" y="62" font-size="13" font-weight="700" fill="var(--ink)">Fase Hatcher</text>
+              <text x="479" y="80" font-size="11" fill="var(--muted)">RH 70–80% · Stop</text>
+
+              <line x1="535" y1="57" x2="559" y2="57" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#arr)"/>
+
+              <rect x="562" y="18" width="112" height="78" rx="14" fill="var(--surface-2)" stroke="var(--line-strong)"/>
+              <text x="618" y="42" font-size="11" font-family="var(--font-mono)" font-weight="700" fill="var(--ok)">H-28</text>
+              <text x="618" y="62" font-size="13" font-weight="700" fill="var(--ink)">Grading DOD</text>
+              <text x="618" y="80" font-size="11" fill="var(--muted)">Grade A · Sexing</text>
+
+              <line x1="674" y1="57" x2="698" y2="57" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#arr)"/>
+
+              <rect x="701" y="18" width="112" height="78" rx="14" fill="var(--panel-dark)"/>
+              <text x="757" y="42" font-size="11" font-family="var(--font-mono)" font-weight="700" fill="#c8f169">H-28 +&lt;48j</text>
+              <text x="757" y="62" font-size="13" font-weight="700" fill="#ffffff">Kirim Buyer</text>
+              <text x="757" y="80" font-size="11" fill="#b8cec1">Pelunasan &amp; Data</text>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <hr class="divider">
+
+      <!-- ===== BAB 01: PASAR ===== -->
+      <section id="pasar">
+        <div class="section-head">
+          <div class="eyebrow">Bab 01 · Fondasi Pasar</div>
+          <h2>Kenali buyer sebelum beli telur.</h2>
+          <p class="section-lead">Kesalahan klasik pemula adalah beli mesin dulu, baru bingung mau jual DOD (<em>Day Old Duck</em>) ke siapa. Di Indonesia, pasar DOD terbagi tegas menjadi dua segmen dengan aturan main berbeda.</p>
+        </div>
+
+        <div class="tabs" data-tabgroup="bab1">
+          <button class="tab-btn active" data-tab="seg-pedaging">Pedaging (Unsexed)</button>
+          <button class="tab-btn" data-tab="seg-petelur">Petelur (Sexed)</button>
+          <button class="tab-btn" data-tab="seg-model">Bandingkan Pengadaan Telur</button>
+        </div>
+
+        <div class="tab-panel active" data-tabgroup="bab1" data-panel="seg-pedaging">
+          <div class="grid2">
+            <div class="card">
+              <span class="tag">Ramah Pemula</span>
+              <h3 style="margin-top:8px;">Bebek Pedaging (Peking / Hibrida)</h3>
+              <p>Cocok untuk batch pertama karena umumnya dijual campur (<em>unsexed</em>)—kamu tidak wajib menguasai <em>vent sexing</em> yang rumit di awal.</p>
+              <ul style="padding-left:18px; margin:10px 0 0; font-size:14px;">
+                <li><strong>Target buyer:</strong> peternak pembesaran, rumah potong, pemasok resto/bebek goreng.</li>
+                <li><strong>Fokus kualitas:</strong> bobot awal seragam, lincah, pusar kering, bebas cacat kaki.</li>
+                <li><strong>Keunggulan bisnis:</strong> perputaran stok cepat &amp; risiko penolakan jenis kelamin nol.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <div class="card-icon info">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+              </div>
+              <h3>Catatan Strategis</h3>
+              <p>Pembeli pedaging makin selektif terhadap <strong>DOD yang seragam bobotnya</strong>. Satu batch yang tercampur telur kecil (&lt;60 g) dan jumbo (&gt;75 g) akan memicu panen tidak seragam di kandang buyer—itu bikin repeat order turun.</p>
+              <p style="margin-top:10px;"><span class="tag info">Saran Mulai: Pedaging Dulu</span></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-tabgroup="bab1" data-panel="seg-petelur">
+          <div class="grid2">
+            <div class="card">
+              <span class="tag warn">Margin Lebih Tinggi · Skill Khusus</span>
+              <h3 style="margin-top:8px;">Bebek Petelur (Mojosari, Alabio, Tegal)</h3>
+              <p>Harga jual DOD betina jauh lebih tinggi, namun umumnya wajib dipisah (<em>sexed</em>). Jantan dan betina punya segmen pembeli yang terpisah.</p>
+              <ul style="padding-left:18px; margin:10px 0 0; font-size:14px;">
+                <li><strong>Target buyer:</strong> peternak telur konsumsi &amp; produsen telur asin.</li>
+                <li><strong>Kunci skill:</strong> akurasi <em>vent sexing</em> (&gt;95% agar tidak kena klaim/retur).</li>
+                <li><strong>Strategi jantan:</strong> jual lebih murah ke peternak bebek potong/pembesaran cepat.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <div class="card-icon warn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4M12 17h.01"/></svg>
+              </div>
+              <h3>Waspada Risiko Komplain</h3>
+              <p>Kalau salah sexing 10% saja, buyer peternak telur bisa rugi pakan selama 4–5 bulan sampai bebek mulai bertelur. Jangan menjual sebagai <em>sexed</em> sebelum tanganmu terlatih langsung bersama praktisi.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-tabgroup="bab1" data-panel="seg-model">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Aspek</th><th>Beli Telur Tetas Eksternal</th><th>Pelihara Parent Stock (Indukan)</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Modal awal</strong></td><td>Lebih ringan — fokus ke mesin &amp; operasional.</td><td>Besar — lahan, kandang, kolam, pakan harian.</td></tr>
+                <tr><td><strong>Beban kerja harian</strong></td><td>Rendah — fokus ke kalibrasi &amp; kontrol mesin.</td><td>Tinggi — pakan, sanitasi kandang, kesehatan indukan.</td></tr>
+                <tr><td><strong>Kontrol fertilitas</strong></td><td>Bergantung pada disiplin pemasok telur.</td><td>Kontrol penuh genetika &amp; rasio jantan–betina.</td></tr>
+                <tr><td><strong>Rekomendasi tahap</strong></td><td><span class="tag">Wajib untuk Pemula</span></td><td><span class="tag info">Tahap Ekspansi</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <details>
+          <summary>Checklist Cepat Vetting Pemasok Telur Tetas (Agar Tidak Tertipu Fertilitas Rendah)</summary>
+          <div class="detail-body">
+            <ul>
+              <li><strong>Cek rasio jantan–betina di kandang indukan:</strong> tanyakan langsung perbandingan pejantan dan betina (umumnya ideal sekitar 1:5 hingga 1:8 tergantung galur/sistem).</li>
+              <li><strong>Uji coba batch kecil dulu:</strong> pesan 100–200 butir untuk test candling hari ke-7 sebelum mengunci kontrak 1.000+ butir.</li>
+              <li><strong>Pastikan umur telur jelas:</strong> minta tanggal panen ditulis pada tray. Hindari telur campuran sisa pasar.</li>
+              <li><strong>Cek pengemasan kirim:</strong> gunakan <em>egg tray</em> kokoh dan peredam guncangan; guncangan berat merusak ikatan kuning telur (<em>chalaza</em>) sehingga embrio gagal berkembang.</li>
+            </ul>
+          </div>
+        </details>
+
+        <div class="sec-pager"><span></span><a href="#ruang">Lanjut: Bab 02 Markas &amp; Kalibrasi →</a></div>
+      </section>
+
+      <hr class="divider">
+
+      <!-- ===== BAB 02: PERSIAPAN ===== -->
+      <section id="ruang">
+        <div class="section-head">
+          <div class="eyebrow">Bab 02 · Persiapan Markas</div>
+          <h2>Siapkan ruang kerja yang stabil &amp; bersih.</h2>
+          <p class="section-lead">Mesin tetas paling mahal sekalipun akan gagal bila ditaruh di ruang panas beratap seng atau berangin kencang. Stabilitas ruangan adalah 50% dari konsistensi daya tetas.</p>
+        </div>
+
+        <div class="grid4">
+          <div class="card">
+            <div class="card-icon warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg></div>
+            <h3>Suhu Ruang</h3>
+            <p><strong class="mono">25–28°C</strong>. Hindari dinding seng atau kaca yang kena matahari langsung agar suhu dalam mesin tidak melonjak siang hari.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg></div>
+            <h3>Ventilasi</h3>
+            <p>Oksigen masuk, CO₂ keluar. Namun pastikan tidak ada angin kencang/kipas langsung menghadap ke pintu atau lubang sensor mesin.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <h3>Biosecurity</h3>
+            <p>Tutup celah tikus, kecoa, &amp; semut. Cuci rak dengan deterjen, semprot desinfektan khusus penetasan, lalu keringkan sempurna sebelum setting.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h4M7 16h10M15 12h2"/></svg></div>
+            <h3>Mesin &amp; Daya</h3>
+            <p>Untuk kapasitas <span class="mono">500–2.000</span> butir, gunakan rak ayun/geser atau roller otomatis digital—dan siapkan backup inverter/aki atau genset mini.</p>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>Ritual Wajib 24 Jam (Kalibrasi):</strong> Sebelum satu pun telur masuk, nyalakan mesin kosong minimal <strong class="mono">24 jam</strong>. Bandingkan pembacaan panel mesin dengan <strong>termometer presisi analog/digital terkalibrasi</strong>. Selisih <strong class="mono">0,5°C</strong> saja sudah bisa mempercepat/memperlambat tetas dan memicu kematian embrio.
+        </div>
+
+        <div class="grid2">
+          <div class="card" style="border-left: 4px solid var(--ok);">
+            <span class="tag">Do — Lakukan</span>
+            <ul style="padding-left:18px; margin:10px 0 0; font-size:14px;">
+              <li>Letakkan termometer pembanding di <strong>tengah rak telur</strong>, bukan hanya di sudut.</li>
+              <li>Simpan catatan selisih kalibrasi (mis. sensor baca 37,5°C, riil 37,9°C → koreksi −0,4°C).</li>
+              <li>Sediakan alat cadangan: senter <em>candler</em> baterai penuh, sprayer air hangat, dan alas antiselip hatcher.</li>
+            </ul>
+          </div>
+          <div class="card" style="border-left: 4px solid var(--danger);">
+            <span class="tag danger">Don't — Hindari</span>
+            <ul style="padding-left:18px; margin:10px 0 0; font-size:14px;">
+              <li>Menyimpan telur langsung di ruang yang sama dengan pakan ternak (mengundang tikus &amp; jamur).</li>
+              <li>Membuka pintu mesin berulang kali hanya karena penasaran saat hari pertama–ketiga.</li>
+              <li>Mengabaikan bau apek/lembap berlebih di ruang penetasan—tanda ventilasi &amp; drainase bermasalah.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sec-pager"><a href="#pasar">← Bab 01 Pasar</a><a href="#telur">Lanjut: Bab 03 Seleksi Telur →</a></div>
+      </section>
+
+      <hr class="divider">
+
+      <!-- ===== BAB 03: SELEKSI TELUR ===== -->
+      <section id="telur">
+        <div class="section-head">
+          <div class="eyebrow">Bab 03 · Kontrol Input</div>
+          <h2>Telur bagus = setengah kemenangan.</h2>
+          <p class="section-lead">Kualitas embrio tidak pernah bisa melebihi kualitas telur awalnya. Klik setiap indikator standar di bawah untuk melihat cara memeriksa langsung di meja seleksi.</p>
+        </div>
+
+        <div class="anatomy-grid card">
+          <div style="text-align:center;">
+            <svg id="eggAnatomySvg" viewBox="0 0 260 310" width="100%" style="max-width:280px; height:auto;">
+              <!-- Background guide -->
+              <rect x="10" y="10" width="240" height="290" rx="18" fill="var(--surface-2)" stroke="var(--line)"/>
+              <text x="130" y="34" text-anchor="middle" font-size="11" font-family="var(--font-mono)" font-weight="700" fill="var(--muted)">UJUNG TUMPUL (ATAS)</text>
+              <!-- Egg Shell -->
+              <path d="M130 52 C178 52, 206 116, 206 178 C206 238, 172 266, 130 266 C88 266, 54 238, 54 178 C54 116, 82 52, 130 52 Z" fill="#f7eedd" stroke="#c8b89a" stroke-width="2.5"/>
+              <!-- Air cell -->
+              <path id="anat-air" d="M88 86 C100 72, 114 60, 130 60 C146 60, 160 72, 172 86 C155 96, 105 96, 88 86 Z" fill="#dcebf2" stroke="#5b93ad" stroke-width="1.5"/>
+              <!-- Albumen & Yolk -->
+              <ellipse cx="130" cy="172" rx="54" ry="62" fill="#fff7e2" stroke="#ebdcb8" stroke-width="1"/>
+              <circle id="anat-yolk" cx="130" cy="174" r="32" fill="#f2b84b" stroke="#d99322" stroke-width="1.5"/>
+              <!-- Hairline crack indicator (hidden unless selected) -->
+              <path id="anat-crack" d="M168 128 l-12 14 l9 10 l-11 16" stroke="#b43c3c" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.25"/>
+              <!-- Orientation arrows -->
+              <text x="130" y="286" text-anchor="middle" font-size="11" font-family="var(--font-mono)" font-weight="700" fill="var(--muted)">UJUNG LANCIP (BAWAH)</text>
+              <!-- Highlight ring -->
+              <circle id="anat-ring" cx="130" cy="78" r="34" fill="none" stroke="var(--ok)" stroke-width="3" stroke-dasharray="6 4"/>
+            </svg>
+          </div>
+          <div>
+            <div class="anatomy-list" id="anatomyList">
+              <button class="anatomy-item active" data-anat="air" data-cx="130" data-cy="78" data-r="34">
+                <div><strong>Posisi &amp; Kantung Udara (Air Cell)</strong><span>Ujung tumpul wajib menghadap ke atas selama simpan &amp; setter.</span></div>
+                <span class="mono">ATAS ↑</span>
+              </button>
+              <button class="anatomy-item" data-anat="weight" data-cx="130" data-cy="174" data-r="58">
+                <div><strong>Bobot &amp; Proporsi Bentuk</strong><span>Seragam lonjong proporsional, tidak bulat pendek atau terlalu lonjong.</span></div>
+                <span class="mono">60–75 g</span>
+              </button>
+              <button class="anatomy-item" data-anat="shell" data-cx="166" data-cy="148" data-r="30">
+                <div><strong>Kerabang &amp; Cek Retak Rambut</strong><span>Mulus, tebal merata. Sorot senter dari samping untuk deteksi retak halus.</span></div>
+                <span class="mono">UTUH</span>
+              </button>
+              <button class="anatomy-item" data-anat="age" data-cx="130" data-cy="174" data-r="42">
+                <div><strong>Umur Simpan &amp; Suhu Ruang Tunggu</strong><span>Maksimal sejak keluar kandang indukan; simpan di suhu sejuk stabil.</span></div>
+                <span class="mono">≤5–7 hr</span>
+              </button>
+              <button class="anatomy-item" data-anat="preheat" data-cx="130" data-cy="160" data-r="78">
+                <div><strong>Pembersihan Kering &amp; Pre-heating</strong><span>Lap kering / amplas halus, JANGAN direndam air! Diamkan suhu ruang.</span></div>
+                <span class="mono">4–6 jam</span>
+              </button>
+            </div>
+            <div class="callout ok" id="anatomyNote" style="margin-bottom:0; margin-top:12px;">
+              <strong>Posisi Ujung Tumpul:</strong> Kantung udara berada di ujung tumpul telur. Jika telur ditaruh terbalik (ujung lancip di atas), posisi embrio berisiko sungsang sehingga sulit mematuk cangkang di hari ke-27.
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-pager"><a href="#ruang">← Bab 02 Markas</a><a href="#setting">Lanjut: Bab 04 Setting 28 Hari →</a></div>
+      </section>
+
+      <hr class="divider">
+
+      <!-- ===== BAB 04: SETTING & KURVA 28 HARI ===== -->
+      <section id="setting">
+        <div class="section-head">
+          <div class="eyebrow">Bab 04 · Setting &amp; Kontrol Iklim</div>
+          <h2>28 hari yang menentukan hasil panen.</h2>
+          <p class="section-lead">Telur bebek butuh waktu lebih panjang dari ayam (28 hari) dan lebih sensitif terhadap kelembapan &amp; pendinginan harian. Pelajari kurva targetnya dan klik setiap blok hari di bawah untuk SOP detail.</p>
+        </div>
+
+        <!-- SVG Curve Suhu & RH -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <h3 style="font-size:17px;">Kurva Target Suhu &amp; Kelembapan (RH) Hari 1–28</h3>
+              <p style="font-size:12.5px; color:var(--muted); margin:2px 0 0;">Transisi kritis terjadi di <strong>Hari 25</strong>: suhu turun sedikit, RH naik tajam, pemutaran berhenti.</p>
+            </div>
+            <div class="chart-legend">
+              <span><i class="legend-dot" style="background:var(--warn)"></i>Suhu (°C)</span>
+              <span><i class="legend-dot" style="background:var(--info)"></i>Kelembapan RH (%)</span>
+              <span><i class="legend-dot" style="background:var(--ok)"></i>Cooling + Misting</span>
+            </div>
+          </div>
+          <div style="overflow-x:auto;">
+            <svg viewBox="0 0 760 225" width="100%" style="min-width:580px; height:auto; display:block;">
+              <!-- Cooling zone H7-24 -->
+              <rect x="200" y="24" width="415" height="156" fill="var(--ok-soft)" opacity="0.65" rx="6"/>
+              <text x="407" y="42" text-anchor="middle" font-size="11" font-family="var(--font-mono)" font-weight="700" fill="var(--ok)">ZONA COOLING 15–30 MNT + MISTING TIPIS</text>
+              <!-- Hatcher zone H25-28 -->
+              <rect x="615" y="24" width="95" height="156" fill="var(--info-soft)" opacity="0.7" rx="6"/>
+              <text x="662" y="42" text-anchor="middle" font-size="10.5" font-family="var(--font-mono)" font-weight="700" fill="var(--info)">HATCHER</text>
+
+              <!-- Horizontal grid -->
+              <g stroke="var(--line)" stroke-dasharray="3 4" stroke-width="1">
+                <line x1="60" y1="60" x2="710" y2="60"/>
+                <line x1="60" y1="100" x2="710" y2="100"/>
+                <line x1="60" y1="140" x2="710" y2="140"/>
+                <line x1="60" y1="180" x2="710" y2="180"/>
+              </g>
+
+              <!-- Left axis (Temp) -->
+              <g font-family="var(--font-mono)" font-size="10.5" fill="var(--warn)" text-anchor="end">
+                <text x="52" y="64">38.0°</text>
+                <text x="52" y="104">37.5°</text>
+                <text x="52" y="144">37.0°</text>
+                <text x="52" y="184">36.5°</text>
+              </g>
+              <!-- Right axis (RH) -->
+              <g font-family="var(--font-mono)" font-size="10.5" fill="var(--info)" text-anchor="start">
+                <text x="718" y="64">80%</text>
+                <text x="718" y="104">68%</text>
+                <text x="718" y="144">55%</text>
+                <text x="718" y="184">42%</text>
+              </g>
+
+              <!-- RH Line (55-60% H1-24 -> 75% H25-28) -->
+              <polyline fill="none" stroke="var(--info)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"
+                points="60,132 200,132 360,130 580,130 615,76 710,72"/>
+              <!-- Temp Line (37.65°C H1-24 -> 37.1°C H25-28) -->
+              <polyline fill="none" stroke="var(--warn)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"
+                points="60,88 200,88 360,88 580,88 615,132 710,132"/>
+
+              <!-- Milestone dots -->
+              <g>
+                <circle cx="200" cy="88" r="5" fill="var(--surface)" stroke="var(--warn)" stroke-width="2.5"/>
+                <circle cx="360" cy="88" r="5" fill="var(--surface)" stroke="var(--warn)" stroke-width="2.5"/>
+                <circle cx="592" cy="88" r="5" fill="var(--surface)" stroke="var(--warn)" stroke-width="2.5"/>
+                <circle cx="615" cy="76" r="5" fill="var(--surface)" stroke="var(--info)" stroke-width="2.5"/>
+                <circle cx="710" cy="72" r="6" fill="#c8f169" stroke="var(--ok)" stroke-width="2.5"/>
+              </g>
+
+              <!-- X axis labels -->
+              <g font-family="var(--font-mono)" font-size="11" fill="var(--muted)" text-anchor="middle">
+                <text x="60" y="202">H-1</text>
+                <text x="200" y="202">H-7</text>
+                <text x="360" y="202">H-14</text>
+                <text x="515" y="202">H-21</text>
+                <text x="615" y="202">H-25</text>
+                <text x="710" y="202">H-28</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Interactive Phase Timeline -->
+        <p style="font-size:13px; color:var(--muted); margin:16px 0 4px;"><strong>Klik fase hari di bawah</strong> untuk melihat target teknis &amp; tindakan operator:</p>
+        <div class="phase-strip" id="phaseStrip"></div>
+        <div class="phase-detail" id="phaseDetail"></div>
+
+        <div class="callout info" style="margin-top:16px;">
+          <strong>Tips Iklim Tropis Indonesia:</strong> Saat kelembapan luar sedang tinggi (musim hujan <span class="mono">75–85%</span>), kantung udara telur bisa gagal menyusut ideal. Kurangi luas permukaan wadah air di fase setter, buka ventilasi bertahap, atau nyalakan <em>dehumidifier</em> di ruangan bila terlalu pengap.
+        </div>
+
+        <div class="sec-pager"><a href="#telur">← Bab 03 Seleksi Telur</a><a href="#candling">Lanjut: Bab 05 Simulator Candling →</a></div>
+      </section>
+
+      <hr class="divider">
+
+      <!-- ===== BAB 05: SIMULATOR CANDLING ===== -->
+      <section id="candling">
+        <div class="section-head">
+          <div class="eyebrow">Bab 05 · Kontrol Kualitas</div>
+          <h2>Candling: cek isi, bukan tebak-tebakan.</h2>
+          <p class="section-lead">Lakukan peneropongan di ruang gelap menggunakan senter LED terang khusus telur. Gunakan <strong>Simulator Candling</strong> di bawah untuk mengenali pola yang sehat vs yang harus segera dikeluarkan.</p>
+        </div>
+
+        <div class="candling-sim">
+          <div class="candling-stage">
+            <span class="candling-badge" id="candleBadge">HARI 7 · INFERTIL</span>
+            <svg id="candleSvg" viewBox="0 0 240 270" width="240" height="270" aria-label="Visualisasi hasil candling telur">
+              <defs>
+                <radialGradient id="eggGlowClear" cx="50%" cy="62%" r="60%">
+                  <stop offset="0%" stop-color="#fff4b8"/>
+                  <stop offset="48%" stop-color="#f7b949"/>
+                  <stop offset="100%" stop-color="#7c3a0f"/>
+                </radialGradient>
+                <radialGradient id="eggGlowFertile" cx="50%" cy="55%" r="58%">
+                  <stop offset="0%" stop-color="#f7a948"/>
+                  <stop offset="55%" stop-color="#a83d14"/>
+                  <stop offset="100%" stop-color="#2e0d04"/>
+                </radialGradient>
+                <radialGradient id="eggGlowDark" cx="50%" cy="22%" r="48%">
+                  <stop offset="0%" stop-color="#ffe7a3"/>
+                  <stop offset="42%" stop-color="#7d4a1b"/>
+                  <stop offset="58%" stop-color="#140c09"/>
+                  <stop offset="100%" stop-color="#090605"/>
+                </radialGradient>
+                <radialGradient id="lampRay" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ffe98a" stop-opacity="0.7"/>
+                  <stop offset="100%" stop-color="#ffe98a" stop-opacity="0"/>
+                </radialGradient>
+                <clipPath id="eggClip">
+                  <path d="M120 34 C162 34, 188 92, 188 148 C188 202, 158 228, 120 228 C82 228, 52 202, 52 148 C52 92, 78 34, 120 34 Z"/>
+                </clipPath>
+              </defs>
+              <!-- Lamp glow -->
+              <ellipse cx="120" cy="240" rx="56" ry="20" fill="url(#lampRay)"/>
+              <!-- Egg silhouette -->
+              <path id="cEggBody" d="M120 34 C162 34, 188 92, 188 148 C188 202, 158 228, 120 228 C82 228, 52 202, 52 148 C52 92, 78 34, 120 34 Z" fill="url(#eggGlowClear)" stroke="#3f2718" stroke-width="2"/>
+              <g clip-path="url(#eggClip)" id="cEggInternals">
+                <!-- Air cell -->
+                <path id="cAirCell" d="M70 68 Q120 82 170 68 L170 28 L70 28 Z" fill="#fff2b2" opacity="0.5"/>
+                <!-- Dynamic internal graphics injected by JS -->
+                <g id="cPattern"></g>
+              </g>
+              <!-- Flashlight head -->
+              <rect x="92" y="232" width="56" height="16" rx="5" fill="#2a3530" stroke="#52665c" stroke-width="1"/>
+              <rect x="102" y="248" width="36" height="18" rx="4" fill="#18201d"/>
+            </svg>
+          </div>
+          <div class="candling-info">
+            <div class="candling-controls" id="candleControls">
+              <button class="candle-btn active" data-candle="h7-clear">H-7: Clear</button>
+              <button class="candle-btn" data-candle="h7-fertile">H-7: Fertil</button>
+              <button class="candle-btn" data-candle="h14-ok">H-14: Sehat</button>
+              <button class="candle-btn" data-candle="h14-ring">H-14: Blood Ring</button>
+              <button class="candle-btn" data-candle="h24-ready">H-24: Siap Hatcher</button>
+            </div>
+            <h3 id="candleTitle">Clear / Infertil (Telur Kosong)</h3>
+            <p id="candleDesc">Saat disorot senter di ruang gelap, seluruh isi telur tampak terang jernih merata kekuningan tanpa ada serabut pembuluh darah atau titik gelap embrio.</p>
+            <div class="candling-action" id="candleAction"><strong>Tindakan Wajib:</strong> Pisahkan segera dari mesin! Telur <em>clear</em> di hari ke-7 biasanya masih aman dijual cepat sebagai telur konsumsi / bahan telur asin sebelum mengalami penurunan kualitas.</div>
+          </div>
+        </div>
+
+        <div class="sec-pager"><a href="#setting">← Bab 04 Setting 28 Hari</a><a href="#dod">Lanjut: Bab 06 Grading &amp; Vent Sexing →</a></div>
+      </section>
+
+      <hr class="divider">
+
+      <!-- ===== BAB 06: DOD & VENT SEXING ===== -->
+      <section id="dod">
+        <div class="section-head">
+          <div class="eyebrow">Bab 06 · Pasca-Tetas &amp; Reputasi</div>
+          <h2>DOD sehat adalah iklan terbaikmu.</h2>
+          <p class="section-lead">Jangan terburu-buru menarik anak bebek yang baru memecah cangkang. Biarkan di hatcher sampai bulu mengering <strong class="mono">80–90%</strong> (±6–12 jam pasca-tetas), lalu lakukan grading ketat.</p>
+        </div>
+
+        <div class="grid2">
+          <div class="card" style="border-top: 4px solid var(--ok);">
+            <span class="tag">Standar Grade A (Layak Kirim)</span>
+            <h3 style="margin-top:8px;">Wajib Lolos Semua Cek Fisik</h3>
+            <ul style="padding-left:18px; margin:10px 0 0; font-size:14px;">
+              <li>Bulu kering sempurna dan mengembang lembut.</li>
+              <li>Mata jernih, kepala tegak, responsif &amp; lincah bergerak.</li>
+              <li>Pusar menutup rapat, kering, tanpa sisa kuning telur.</li>
+              <li>Kaki kokoh, jari membuka normal, tidak pengkor/terkangkang.</li>
+              <li>Paruh lurus simetris dan tidak menyilang.</li>
+            </ul>
+          </div>
+          <div class="card" style="border-top: 4px solid var(--danger);">
+            <span class="tag danger">Afkir / Sortir (Estimasi ~4%)</span>
+            <h3 style="margin-top:8px;">Jangan Dicampur ke Boks Buyer</h3>
+            <ul style="padding-left:18px; margin:10px 0 0; font-size:14px;">
+              <li>Pusar basah/terbuka atau masih ada tali kuning telur → rawan infeksi.</li>
+              <li>Kaki mengangkang (<em>spraddle leg</em>) akibat alas hatcher licin.</li>
+              <li>Bulu lengket (<em>sticky chick</em>) karena RH terlalu tinggi / misting berlebih.</li>
+              <li>Lemas berat atau paruh cacat → pisahkan agar tidak merusak reputasi Grade A.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="subhead">Ilustrasi Skematis Vent Sexing (Khusus Pasar Bebek Petelur)</h3>
+        <p style="font-size:14.5px; color:var(--muted); margin-top:0;">Pegang DOD dengan lembut, keluarkan sedikit kotoran dengan tekanan ringan lalu buka tepi kloaka perlahan. Bandingkan dua ciri visual utama di bawah:</p>
+        <div class="sex-grid">
+          <div class="sex-card">
+            <svg viewBox="0 0 100 100" aria-label="Skema kloaka jantan">
+              <circle cx="50" cy="50" r="44" fill="var(--info-soft)" stroke="var(--info)" stroke-width="2"/>
+              <ellipse cx="50" cy="52" rx="26" ry="20" fill="#f3b6a9" stroke="#c97d6d" stroke-width="2"/>
+              <ellipse cx="50" cy="52" rx="16" ry="11" fill="#dc8676"/>
+              <!-- Rudimen penis bump -->
+              <ellipse cx="50" cy="58" rx="6" ry="4.5" fill="#fff0eb" stroke="#9e3d33" stroke-width="1.8"/>
+              <circle cx="50" cy="58" r="1.8" fill="#9e3d33"/>
+            </svg>
+            <div>
+              <span class="tag info">Jantan (Male)</span>
+              <h4 style="margin:6px 0 4px; font-size:16px;">Ada Tonjolan Kecil</h4>
+              <p style="font-size:13.5px; margin:0;">Tampak titik/tonjolan kecil (<em>rudimen penis</em>) bulat di tepi bawah lipatan kloaka saat dibuka perlahan.</p>
+            </div>
+          </div>
+          <div class="sex-card">
+            <svg viewBox="0 0 100 100" aria-label="Skema kloaka betina">
+              <circle cx="50" cy="50" r="44" fill="var(--accent-soft)" stroke="var(--ok)" stroke-width="2"/>
+              <ellipse cx="50" cy="52" rx="26" ry="20" fill="#f3b6a9" stroke="#c97d6d" stroke-width="2"/>
+              <ellipse cx="50" cy="52" rx="16" ry="11" fill="#dc8676"/>
+              <!-- Flat smooth ridge -->
+              <path d="M40 56 Q50 59 60 56" fill="none" stroke="#9e3d33" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <div>
+              <span class="tag">Betina (Female)</span>
+              <h4 style="margin:6px 0 4px; font-size:16px;">Rata &amp; Halus</h4>
+              <p style="font-size:13.5px; margin:0;">Bagian tepi bawah kloaka tampak datar, halus, dan tidak ada tonjolan menonjol yang terasa/terlihat jelas.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout warn">
+          <strong>Penting:</strong> <em>Vent sexing</em> adalah keterampilan motorik yang butuh latihan berulang. Jangan memaksakan menekan kloaka jika belum terampil karena dapat melukai DOD. Belajar langsung dari mentor penetasan lokal adalah jalur tercepat &amp; teraman.
+        </div>
+
+        <div class="sec-pager"><a href="#candling">← Bab 05 Simulator Candling</a><a href="#trouble">Lanjut: Bab 07 Diagnosa Masalah →</a></div>
+      </section>
+
+      <hr class="divider">
+
+      <!-- ===== BAB 07: INTERACTIVE TROUBLESHOOTER ===== -->
+      <section id="trouble">
+        <div class="section-head">
+          <div class="eyebrow">Bab 07 · Diagnosa Interaktif</div>
+          <h2>Kalau gagal, jangan panik—lacak akar masalahnya.</h2>
+          <p class="section-lead">Pilih gejala yang muncul di mesinmu untuk langsung melihat kemungkinan penyebab utama, tingkat urgensi, tindakan segera, dan langkah pencegahan batch berikutnya.</p>
+        </div>
+
+        <div class="symptom-grid" id="symptomGrid"></div>
+        <div class="diag-card" id="diagCard"></div>
+
+        <details style="margin-top:16px;">
+          <summary>SOP Darurat: Apa yang Harus Dilakukan Saat Listrik Padam 1–6 Jam?</summary>
+          <div class="detail-body">
+            <ul>
+              <li><strong>0–30 menit:</strong> Jangan buka pintu mesin! Isolasi dinding mesin mempertahankan suhu cukup baik bila rapat.</li>
+              <li><strong>30 menit–2 jam:</strong> Nyalakan <em>backup</em> inverter + aki atau genset mini. Jika tidak punya backup, tutup mesin dengan selimut tebal tapi sisakan lubang ventilasi udara kecil di bagian atas.</li>
+              <li><strong>Di atas 2 jam (tanpa backup):</strong> Letakkan botol air hangat (±40°C) terbungkus kain di sudut bawah mesin (jauh dari kontak langsung telur) dan catat durasi padam di logbook untuk evaluasi keterlambatan tetas (biasanya mundur 6–18 jam).</li>
+              <li><strong>Saat listrik menyala kembali:</strong> Pastikan suhu tidak melonjak melebihi <span class="mono">38,0°C</span> akibat <em>overshoot</em> pemanas.</li>
+            </ul>
+          </div>
+        </details>
+
+        <div class="sec-pager"><a href="#dod">← Bab 06 Grading &amp; Sexing</a><a href="#modal">Lanjut: Bab 08 Modal &amp; Biaya →</a></div>
+      </section>
+
+      <hr class="divider">
+
+      <!-- ===== BAB 08: MODAL & SKALA ===== -->
+      <section id="modal">
+        <div class="section-head">
+          <div class="eyebrow">Bab 08 · Keuangan &amp; Modal</div>
+          <h2>Hitung sebelum checkout mesin.</h2>
+          <p class="section-lead">Pilih skala kapasitas di bawah untuk membandingkan estimasi modal awal dan struktur biaya operasional per batch (acuan harga sentra peternakan Pulau Jawa, 2026, beli telur eksternal).</p>
+        </div>
+
+        <div class="tabs" id="scaleTabs">
+          <button class="tab-btn" data-scale="500">Pemula · 500 Butir</button>
+          <button class="tab-btn active" data-scale="1000">Acuan · 1.000 Butir</button>
+          <button class="tab-btn" data-scale="2000">Menengah · 2.000 Butir</button>
+        </div>
+
+        <div class="grid2" id="scaleCards"></div>
+
+        <div class="chart-card">
+          <div class="chart-head">
+            <h3 style="font-size:16.5px;">Proporsi Biaya Operasional per Batch (<span id="scaleBarTitle" class="mono">1.000 butir</span>)</h3>
+            <span class="tag" id="scaleTotalTag">Total Rp 3.690.000</span>
+          </div>
+          <div class="stacked-bar" id="costStackedBar"></div>
+          <div class="stacked-legend" id="costStackedLegend"></div>
+        </div>
+
+        <div class="table-wrap">
+          <table id="opexTable">
+            <thead><tr><th>Komponen Biaya Operasional</th><th>Estimasi</th><th>Dasar Hitung</th></tr></thead>
+            <tbody id="opexTbody"></tbody>
+          </table>
+        </div>
+
+        <details>
+          <summary>Rincian “Peralatan Pendukung” yang Sering Terlupakan (Biar Tidak Boncos Belanja Kecil)</summary>
+          <div class="detail-body">
+            <ul>
+              <li><strong>Termohigrometer digital presisi (independen):</strong> ±Rp 120.000–250.000 (untuk kalibrasi &amp; validasi sensor mesin).</li>
+              <li><strong>Senter LED Candler khusus telur:</strong> ±Rp 75.000–150.000.</li>
+              <li><strong>Sprayer kabut halus (misting) &amp; botol ukur:</strong> ±Rp 40.000–80.000.</li>
+              <li><strong>Alas antiselip / kertas bertekstur baki hatcher:</strong> ±Rp 30.000–60.000 (mencegah kaki pengkor).</li>
+              <li><strong>Cadangan kerja (working capital):</strong> siapkan minimal dana untuk <strong>2 batch berturut-turut</strong> agar arus kas tidak macet bila batch pertama perlu perbaikan teknis.</li>
+            </ul>
+          </div>
+        </details>
+
+        <div class="sec-pager"><a href="#trouble">← Bab 07 Diagnosa</a><a href="#simulasi">Lanjut: Bab 09 Kalkulator Bisnis Pro →</a></div>
+      </section>
+
+      <hr class="divider">
+
+      <!-- ===== BAB 09: KALKULATOR BISNIS PRO ===== -->
+      <section id="simulasi">
+        <div class="section-head">
+          <div class="eyebrow">Bab 09 · Simulator Ekonomi</div>
+          <h2>Mainkan skenario bisnis sebelum keluar uang.</h2>
+          <p class="section-lead">Atur preset cepat atau ubah angka sesuai harga daerahmu. Kalkulator ini menghitung <strong>HPP per DOD layak jual</strong> (sudah dikurangi afkir), <strong>Payback Period</strong>, <strong>ROI</strong>, dan grafik sensitivitas daya tetas secara real-time.</p>
+        </div>
+
+        <div class="calc-toolbar">
+          <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+            <span style="font-size:12px; font-weight:700; color:var(--muted); margin-right:4px;">Preset:</span>
+            <button class="btn btn-ghost btn-sm" data-preset="pesimis">Pesimis (60%)</button>
+            <button class="btn btn-primary btn-sm" data-preset="moderat">Moderat (75%)</button>
+            <button class="btn btn-ghost btn-sm" data-preset="optimis">Optimis (85%)</button>
+          </div>
+          <div class="tabs" style="margin:0; padding:3px;" id="calcModeTabs">
+            <button class="tab-btn active" data-cmode="pedaging" style="padding:6px 12px; font-size:12px;">Pedaging (Unsexed)</button>
+            <button class="tab-btn" data-cmode="petelur" style="padding:6px 12px; font-size:12px;">Petelur (Sexed)</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="calc-layout">
+            <div class="calc-inputs">
+              <div class="field"><label for="cEggs">Telur masuk mesin (butir)</label><input id="cEggs" type="number" min="1" value="1000"></div>
+              <div class="field"><label for="cHatch">Daya tetas (%)</label><input id="cHatch" type="number" min="0" max="100" value="75"></div>
+              <div class="field"><label for="cAfkir">Afkir / cacat (%)</label><input id="cAfkir" type="number" min="0" max="50" value="4"></div>
+
+              <div class="field" id="wrapPriceUnsexed"><label for="cPrice">Harga jual DOD (Rp/ekor)</label><input id="cPrice" type="number" min="0" value="6500"></div>
+
+              <div class="field" id="wrapPriceFemale" style="display:none;"><label for="cPriceF">Harga DOD Betina (Rp/ekor)</label><input id="cPriceF" type="number" min="0" value="10500"></div>
+              <div class="field" id="wrapPriceMale" style="display:none;"><label for="cPriceM">Harga DOD Jantan (Rp/ekor)</label><input id="cPriceM" type="number" min="0" value="4500"></div>
+              <div class="field" id="wrapFemaleRatio" style="display:none;"><label for="cFemalePct">Rasio Betina (%)</label><input id="cFemalePct" type="number" min="0" max="100" value="50"></div>
+
+              <div class="field"><label for="cInfQty">Telur infertil terjual (butir)</label><input id="cInfQty" type="number" min="0" value="100"></div>
+              <div class="field"><label for="cInfPrice">Harga telur infertil (Rp/butir)</label><input id="cInfPrice" type="number" min="0" value="1300"></div>
+              <div class="field"><label for="cOpex">Biaya operasional (Rp)</label><input id="cOpex" type="number" min="0" value="3690000"></div>
+              <div class="field"><label for="cLabor">Upah operator / batch (Rp)</label><input id="cLabor" type="number" min="0" value="0"><small>Isi 0 jika belum menggaji diri</small></div>
+              <div class="field full"><label for="cCapex">Total investasi awal / mesin + backup + alat (Rp)</label><input id="cCapex" type="number" min="0" value="8000000"></div>
+            </div>
+
+            <div>
+              <div class="calc-result">
+                <div class="calc-hero-kpi">
+                  <div>
+                    <small>Estimasi Laba Bersih / Batch</small>
+                    <strong id="rProfit">Rp 1.120.000</strong>
+                  </div>
+                  <div style="text-align:right;">
+                    <small>Margin</small>
+                    <strong id="rMargin" style="font-size:22px; color:#fff;">23,3%</strong>
+                  </div>
+                </div>
+                <div class="calc-kpis">
+                  <div class="kpi-mini"><small>DOD Menetas</small><strong id="rHatched">750 ekor</strong></div>
+                  <div class="kpi-mini"><small>Layak Jual Grade A</small><strong id="rSale">720 ekor</strong></div>
+                  <div class="kpi-mini"><small>Total Pendapatan</small><strong id="rRev">Rp 4.810.000</strong></div>
+                  <div class="kpi-mini"><small>HPP / DOD Layak Jual</small><strong id="rHpp">Rp 5.125</strong></div>
+                  <div class="kpi-mini"><small>BEP Unit (Tanpa Infertil)</small><strong id="rBep">568 ekor</strong></div>
+                  <div class="kpi-mini"><small>BEP Unit (Dgn Infertil)</small><strong id="rBepNet">548 ekor</strong></div>
+                  <div class="kpi-mini"><small>Payback Period</small><strong id="rPayback">7,1 batch (~6,7 bln)</strong></div>
+                  <div class="kpi-mini"><small>Est. ROI Tahunan (12 batch)</small><strong id="rRoi">168%</strong></div>
+                </div>
+                <div class="calc-verdict" id="rVerdict"></div>
+              </div>
+              <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;" class="no-print">
+                <button class="btn btn-ghost btn-sm" id="btnSaveScenario">+ Simpan Skenario ke Tabel Banding</button>
+                <button class="btn btn-ghost btn-sm" id="btnClearScenarios">Bersihkan Perbandingan</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-charts">
+            <div class="chart-card" style="margin:0; box-shadow:none;">
+              <h4 style="font-size:14px; margin-bottom:10px;">Perbandingan Biaya vs Pendapatan</h4>
+              <svg id="calcBarSvg" viewBox="0 0 360 150" width="100%" height="150"></svg>
+            </div>
+            <div class="chart-card" style="margin:0; box-shadow:none;">
+              <h4 style="font-size:14px; margin-bottom:10px;">Sensitivitas Laba terhadap Daya Tetas (55%–90%)</h4>
+              <svg id="calcSensSvg" viewBox="0 0 360 150" width="100%" height="150"></svg>
+            </div>
+          </div>
+
+          <div class="saved-scenarios" id="savedScenariosWrap" style="display:none;">
+            <h4 style="font-size:14px; margin:18px 0 8px;">Tabel Perbandingan Skenario Tersimpan</h4>
+            <div class="table-wrap" style="margin:0;">
+              <table style="min-width:560px;">
+                <thead><tr><th>Label</th><th>Segmen</th><th>Tetas</th><th>Layak Jual</th><th>Pendapatan</th><th>Laba</th><th>Payback</th></tr></thead>
+                <tbody id="savedScenariosBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-pager"><a href="#modal">← Bab 08 Modal &amp; Biaya</a><a href="#marketing">Lanjut: Bab 10 Marketing Gen Z →</a></div>
+      </section>
+
+      <hr class="divider">
+
+      <!-- ===== BAB 10: MARKETING GEN Z & SKRIP ===== -->
+      <section id="marketing">
+        <div class="section-head">
+          <div class="eyebrow">Bab 10 · Go-To-Market &amp; Risiko</div>
+          <h2>Jangan tunggu DOD menetas baru cari buyer.</h2>
+          <p class="section-lead">Kelebihan generasi baru adalah kekuatan konten &amp; kecepatan komunikasi. Mulai bangun kepercayaan sejak hari pertama telur masuk mesin—kunci pre-order dengan <strong class="mono">DP 20–30%</strong> tepat setelah candling kedua (Hari 14).</p>
+        </div>
+
+        <h3 class="subhead">Kalender Konten TikTok / Reels / Shorts (28 Hari)</h3>
+        <div class="tabs" id="contentWeekTabs">
+          <button class="tab-btn active" data-week="all">Semua Minggu</button>
+          <button class="tab-btn" data-week="w1">Minggu 1 (H1–7)</button>
+          <button class="tab-btn" data-week="w2">Minggu 2 (H8–14)</button>
+          <button class="tab-btn" data-week="w3">Minggu 3 (H15–21)</button>
+          <button class="tab-btn" data-week="w4">Minggu 4 (H22–28)</button>
+        </div>
+        <div class="grid2" id="contentCalGrid"></div>
+
+        <h3 class="subhead">Template Skrip Siap Pakai (Klik untuk Salin)</h3>
+        <div class="grid3">
+          <div class="script-card">
+            <div class="script-head"><strong>1. WA Pre-Order (Hari 14)</strong><button class="btn btn-ghost btn-sm" data-copy="scr1">Salin</button></div>
+            <pre class="script-body" id="scr1">Halo Pak/Mas [Nama], update dari penetasan kami 👋
+
+Batch [Nama Batch] baru selesai candling hari ke-14. Estimasi DOD [Pedaging/Petelur] siap panen tanggal [Tanggal Panen] sekitar [Jumlah] ekor Grade A.
+
+Harga: Rp [Harga]/ekor (bisa ambil di lokasi / kirim boks).
+Untuk kunci kuota, cukup DP 25% (Rp [Nominal DP]). Pelunasan saat DOD siap diambil &amp; dicek fisiknya.
+
+Mau saya sisihkan berapa boks/ekor Pak?</pre>
+          </div>
+          <div class="script-card">
+            <div class="script-head"><strong>2. Format Nota / DP</strong><button class="btn btn-ghost btn-sm" data-copy="scr2">Salin</button></div>
+            <pre class="script-body" id="scr2">NOTA PRE-ORDER DOD — [NAMA USAHA]
+Buyer: [Nama] ([No WA])
+Jenis: Bebek [Pedaging/Petelur] Grade A
+Qty: [Jumlah] ekor × Rp [Harga]
+Total: Rp [Total]
+DP Diterima (25%): Rp [DP] ([Tanggal])
+Sisa Pelunasan: Rp [Sisa]
+Est. Ambil/Kirim: [Tanggal] (max tahan boks &lt;48 jam)
+
+Catatan: jika hasil tetas kurang dari kuota, DP dikembalikan proporsional atau dialihkan ke batch berikutnya.</pre>
+          </div>
+          <div class="script-card">
+            <div class="script-head"><strong>3. SOP Komplain / Garansi</strong><button class="btn btn-ghost btn-sm" data-copy="scr3">Salin</button></div>
+            <pre class="script-body" id="scr3">Terima kasih laporannya Pak [Nama], kami bantu tindak lanjuti segera 🙏
+
+Untuk klaim DOD lemah/mati di perjalanan, mohon kirimkan video unboxing tanpa jeda maksimal 2 jam setelah paket diterima + foto label boksnya ya Pak.
+
+Untuk unit yang tidak sesuai standar Grade A, kami siap ganti di batch berikutnya / potong harga sesuai kesepakatan.</pre>
+          </div>
+        </div>
+
+        <div class="callout warn" style="margin-top:20px;">
+          <strong>Checklist Risiko Rumahan &amp; Limbah:</strong> Pisahkan limbah telur busuk (<em>blood ring</em>/<em>dead-in-shell</em>) dan cangkang dalam kantong tertutup ganda agar tidak memicu bau ke tetangga atau mengundang lalat/tikus. Pastikan DOD tidak tertahan di boks lebih dari <strong class="mono">48 jam</strong> karena menyusutkan bobot &amp; memicu kematian.
+        </div>
+
+        <div class="sec-pager"><a href="#simulasi">← Bab 09 Kalkulator Pro</a><a href="#kalender">Lanjut: Kalender Batch Otomatis →</a></div>
+      </section>
+
+      <hr class="divider">
+
+      <!-- ===== BONUS 1: KALENDER BATCH OTOMATIS ===== -->
+      <section id="kalender">
+        <div class="section-head">
+          <div class="eyebrow">Tool Praktik 01 · Logbook</div>
+          <h2>Kalender Batch Otomatis.</h2>
+          <p class="section-lead">Masukkan tanggal setting (Hari ke-1), dan seluruh jadwal kritis—candling, buka pre-order, pindah hatcher, hingga estimasi panen DOD—langsung terhitung otomatis.</p>
+        </div>
+
+        <div class="card">
+          <div class="cal-form">
+            <div class="field"><label for="batchName">Nama Batch / Kode</label><input id="batchName" type="text" value="Batch #01 — Pedaging" style="font-family:var(--font-body);"></div>
+            <div class="field"><label for="batchDate">Tanggal Setting (Hari ke-1)</label><input id="batchDate" type="date"></div>
+            <button class="btn btn-primary" id="btnCopySchedule">Salin Jadwal ke WA</button>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
+
+        <div class="sec-pager"><a href="#marketing">← Bab 10 Marketing</a><a href="#checklist">Lanjut: Checklist 22 Tugas →</a></div>
+      </section>
+
+      <hr class="divider">
+
+      <!-- ===== BONUS 2: CHECKLIST 22 TUGAS ===== -->
+      <section id="checklist">
+        <div class="section-head">
+          <div class="eyebrow">Tool Praktik 02 · SOP Operator</div>
+          <h2>Checklist Lengkap Operator (22 Titik Kontrol).</h2>
+          <p class="section-lead">Tersimpan otomatis di browser perangkatmu (<code>localStorage</code>), sehingga progres tidak hilang saat halaman di-refresh.</p>
+        </div>
+
+        <div class="card">
+          <div class="chk-header">
+            <div>
+              <strong style="font-size:16px;" id="chkSummaryText">0 dari 22 tugas selesai (0%)</strong>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;" class="no-print">
+              <button class="btn btn-primary btn-sm" data-chkfilter="all">Semua</button>
+              <button class="btn btn-ghost btn-sm" data-chkfilter="todo">Belum</button>
+              <button class="btn btn-ghost btn-sm" data-chkfilter="done">Selesai</button>
+              <button class="btn btn-ghost btn-sm" id="btnResetChk">Reset</button>
+            </div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="chkProgressFill"></div></div>
+          <div id="chkContainer"></div>
+        </div>
+
+        <div class="sec-pager"><a href="#kalender">← Kalender Batch</a><a href="#quiz">Lanjut: Quiz Studi Kasus →</a></div>
+      </section>
+
+      <hr class="divider">
+
+      <!-- ===== BONUS 3: QUIZ 8 SOAL ===== -->
+      <section id="quiz">
+        <div class="section-head">
+          <div class="eyebrow">Tool Praktik 03 · Uji Pemahaman</div>
+          <h2>Quiz Studi Kasus: Siap Jadi Hatch-preneur?</h2>
+          <p class="section-lead">8 pertanyaan mencakup kalibrasi, candling, troubleshooting lapangan, marketing pre-order, dan hitungan HPP dasar.</p>
+        </div>
+
+        <div class="quiz-card" id="quizCard">
+          <div class="quiz-meta">
+            <span id="qCounter">Soal 1 dari 8</span>
+            <span id="qScoreLive">Skor: 0</span>
+          </div>
+          <div class="progress-track" style="height:7px;"><div class="progress-fill" id="qProgFill"></div></div>
+          <div class="quiz-q" id="qText"></div>
+          <div id="qOptions"></div>
+          <div class="quiz-fb" id="qFeedback" aria-live="polite"></div>
+          <div class="quiz-actions">
+            <span style="font-size:12px; color:var(--muted);" id="qHint">Pilih satu jawaban terbaik.</span>
+            <button class="btn btn-primary" id="qNextBtn" disabled>Soal Berikutnya →</button>
+          </div>
+        </div>
+
+        <div class="sec-pager"><a href="#checklist">← Checklist Operator</a><a href="#catatan">Lanjut: Penutup &amp; Sumber →</a></div>
+      </section>
+
+      <hr class="divider">
+
+      <!-- ===== PENUTUP & TRANSPARANSI ===== -->
+      <section id="catatan">
+        <div class="section-head">
+          <div class="eyebrow">Penutup</div>
+          <h2>Bangun usaha dengan data, bukan feeling.</h2>
+          <p class="section-lead">Mulai dari satu batch yang tercatat rapi dari tanggal beli telur sampai uang masuk rekening. Perbaikan kecil yang konsisten lebih bernilai daripada ekspansi cepat tanpa kendali kualitas.</p>
+        </div>
+
+        <div class="dark-panel">
+          <h3 style="margin-bottom:8px;">Catatan Transparansi &amp; Kredit Sumber</h3>
+          <p style="font-size:14px; line-height:1.65;">
+            Materi teknis, rentang suhu/RH, tahapan candling, serta asumsi ekonomi dasar pada playbook interaktif ini mengacu pada dokumen <span class="highlight">“Blueprint Bisnis Penetasan Telur Bebek (Edisi 2026 - Revisi)”</span> karya <span class="highlight">Agung Hanjaya, S.Pt</span>.
+          </p>
+          <p style="font-size:13.5px; line-height:1.6; margin-top:10px;">
+            Seluruh angka harga telur, biaya listrik, modal mesin, dan harga jual DOD merupakan simulasi acuan sentra peternakan Pulau Jawa 2026—bukan jaminan harga pasar atau keuntungan pasti. Sesuaikan dengan kondisi pemasok, iklim lokasi, manual mesin, dan regulasi daerah setempat. Untuk keputusan teknis spesifik (vaksinasi, penyakit unggas, atau <em>vent sexing</em> lanjutan), konsultasikan dengan tenaga ahli peternakan/dokter hewan setempat.
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <strong>HATCH!</strong> — Playbook Interaktif Bisnis Penetasan Telur Bebek · Berdasarkan Blueprint <strong>Agung Hanjaya, S.Pt</strong> · Edisi 2026
+    </footer>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="babNav" class="no-print" role="navigation" aria-label="Pindah bab">
+<button type="button" data-d="-1" aria-label="Bagian sebelumnya">&#8592;</button><span></span>
+<button type="button" data-d="1" aria-label="Bagian berikutnya">&#8594;</button></div>
+<script src="script.js"></script>
+<script src="i18n.js"></script>
+<script src="i18n-tools.js"></script>
+<script src="features.js"></script>
+<script src="polish.js"></script>
+<script src="auto-translate.js"></script>
+</body>
+</html>
